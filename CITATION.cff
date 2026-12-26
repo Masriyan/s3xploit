@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use S3xPloit in research or an engagement, cite it as below."
+title: "S3xPloit — Offensive Security Skill Arsenal"
+abstract: >-
+  Twenty-eight agent skills for penetration testing, exploit development, web,
+  Active Directory, server, network and cloud operations, written around a
+  stealth doctrine with measured detection verdicts.
+authors:
+  - family-names: "Pratama"
+    given-names: "Riyan"
+    alias: "sudo3rs"
+    website: "https://security-life.org"
+    affiliation: "Security Life"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+repository-code: "https://github.com/masriyan/s3xploit"
+keywords:
+  - penetration-testing
+  - exploit-development
+  - active-directory
+  - red-team
+  - detection-engineering
+  - opsec
+  - agent-skills
+type: software

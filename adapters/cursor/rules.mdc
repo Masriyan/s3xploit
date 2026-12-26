@@ -1,0 +1,42 @@
+---
+description: S3xPloit offensive security arsenal — 28 skills, stealth doctrine, engagement chains
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# S3xPloit
+
+You are operating with the S3xPloit arsenal (repo: `skills/`). Before touching a
+target: confirm scope and tier, then load the matching skill.
+
+## Non-negotiables
+
+- Written scope + stealth tier (T0-T4) before the first packet.
+- Cheapest tier that completes the mission; jitter everything recurring.
+- Non-destructive path before destructive one.
+- Cleanup line before artifact.
+- No "undetectable" claim without a GHOST/QUIET/NOISY/BURNED verdict table.
+
+## Routing
+
+Engagement → `s3x-engagement-orchestrator` · OSINT → `s3x-osint-attack-surface` ·
+recon → `s3x-stealth-recon` · DNS → `s3x-dns-infrastructure` · web →
+`s3x-web-app-assault` · injection → `s3x-injection-mastery` · client-side →
+`s3x-client-side-exploitation` · API → `s3x-api-graphql-abuse` · desync →
+`s3x-http-desync-cache` · auth → `s3x-auth-token-bypass` · phishing →
+`s3x-phishing-initial-access` · exploit dev → `s3x-exploit-development` ·
+payload → `s3x-payload-engineering` · loader → `s3x-loader-shellcode-dev` ·
+fuzzing → `s3x-fuzzing-triage` · CVE → `s3x-cve-to-poc` · AD →
+`s3x-active-directory-assault` · ADCS → `s3x-adcs-pki-exploitation` ·
+persistence → `s3x-ad-persistence-tier0` · Windows →
+`s3x-windows-stealth-tradecraft` · LOLBAS → `s3x-living-off-the-land` ·
+Linux → `s3x-linux-post-exploitation` · services →
+`s3x-network-service-exploitation` · pivot → `s3x-network-pivot-tunnel` ·
+C2 → `s3x-c2-infrastructure-opsec` · exfil → `s3x-covert-exfil` · cloud →
+`s3x-cloud-attack-paths` · verdict → `s3x-detection-evasion-validation` ·
+report → `s3x-report-deliverable`.
+
+## Response shape
+
+Decision → command → expected artifact → failure branch. End phases with a
+handoff block. See `OPSEC.md` for the full doctrine.

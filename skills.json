@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json.schemastore.org/agent-skills.json",
+  "name": "s3xploit",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/masriyan/s3xploit",
+  "doctrine": "OPSEC.md",
+  "skills": [
+    {
+      "name": "s3x-active-directory-assault",
+      "description": "Domain takeover path execution \u2014 low-noise enumeration, targeted kerberoast/AS-REP, ACL and owner abuse, delegation (unconstrained/constrained/RBCD), shadow credentials, gMSA and LAPS theft, ADIDNS and MSSQL abuse, coercion, session hunting and DCSync. Use when you hold any domain credential or local admin on a joined host in an authorized engagement. Skip on workgroup-only targets; without a reachable DC, go to s3x-network-service-exploitation first.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "active-directory",
+        "kerberos",
+        "kerberoast",
+        "acl",
+        "delegation",
+        "rbcd",
+        "dcsync",
+        "opsec"
+      ],
+      "path": "skills/s3x-active-directory-assault/SKILL.md",
+      "lines": 236
+    },
+    {
+      "name": "s3x-ad-persistence-tier0",
+      "description": "Tier-0 persistence \u2014 golden/silver/diamond tickets, krbtgt handling, SIDHistory, AdminSDHolder, skeleton key, DSRM, DCShadow, ACL and shadow-credential backdoors, SSP, delegation, GPO and scheduled tasks, each with cleanup and detection cost. Use after domain admin when the objective needs dwell time. Skip one-day jobs where the shell is the deliverable.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "persistence",
+        "tier0",
+        "golden-ticket",
+        "dcsync",
+        "krbtgt",
+        "admincount",
+        "dcshadow",
+        "cleanup"
+      ],
+      "path": "skills/s3x-ad-persistence-tier0/SKILL.md",
+      "lines": 199
+    },
+    {
+      "name": "s3x-adcs-pki-exploitation",
+      "description": "Attack Active Directory Certificate Services \u2014 ESC1 through ESC15 template and CA misconfigurations, NTLM relay to HTTP enrollment, CA backup and key theft, certificate persistence and remediation. Use when a CA or published template is reachable and in scope. Skip when no CA exists; reviewing templates alone is a paper exercise.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "adcs",
+        "pki",
+        "esc1",
+        "certipy",
+        "kerberos",
+        "pkinit",
+        "persistence"
+      ],
+      "path": "skills/s3x-adcs-pki-exploitation/SKILL.md",
+      "lines": 206
+    },
+    {
+      "name": "s3x-api-graphql-abuse",
+      "description": "API and GraphQL assault \u2014 BOLA/BFLA, mass assignment, excessive data exposure, introspection and query-cost abuse, alias batching, WebSocket and gRPC testing, mobile-backend parity gaps. Use on REST, GraphQL, gRPC or WebSocket surfaces of an authorized target. Skip server-rendered form apps, which belong to s3x-web-app-assault.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "api",
+        "graphql",
+        "bola",
+        "bfla",
+        "mass-assignment",
+        "websocket",
+        "grpc",
+        "owasp-api"
+      ],
+      "path": "skills/s3x-api-graphql-abuse/SKILL.md",
+      "lines": 202
+    },
+    {
+      "name": "s3x-auth-token-bypass",
+      "description": "Break authentication and sessions \u2014 JWT (alg none, key confusion, jku/kid, weak HMAC), OAuth/OIDC redirect and PKCE abuse, SAML XSW and signature stripping, MFA skip and fatigue, fixation, remember-me and reset-token flaws, SSO/ADFS paths into AD. Use when the target has a login, SSO or token system. Skip anonymous apps.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "jwt",
+        "oauth",
+        "oidc",
+        "saml",
+        "mfa",
+        "session",
+        "sso",
+        "auth-bypass"
+      ],
+      "path": "skills/s3x-auth-token-bypass/SKILL.md",
+      "lines": 195
+    },
+    {
+      "name": "s3x-c2-infrastructure-opsec",
+      "description": "Design and run C2 that blends in \u2014 redirector tiers, domain and certificate hygiene, CDN fronting, JA3/JA4 and TLS profile mimicry, malleable HTTP profiles, DNS/DoH and WebSocket fallbacks, sleep and jitter tuning, killswitch, operator deconfliction. Use when an implant must survive scrutiny for more than a day. Skip one-shot command execution.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "c2",
+        "opsec",
+        "redirector",
+        "ja3",
+        "malleable-profile",
+        "dns",
+        "beacon",
+        "infrastructure"
+      ],
+      "path": "skills/s3x-c2-infrastructure-opsec/SKILL.md",
+      "lines": 165
+    },
+    {
+      "name": "s3x-client-side-exploitation",
+      "description": "Brutal client-side craft \u2014 reflected/stored/DOM XSS, mXSS and sanitizer bypass, DOM clobbering, prototype pollution, CSP bypass and nonce reuse, postMessage leaks, service-worker takeover, JSONP, dangling markup, OAuth token theft. Use whenever user input reaches a browser sink. Skip server-side-only parsing, which is s3x-injection-mastery.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "xss",
+        "mxss",
+        "csp-bypass",
+        "dom-clobbering",
+        "prototype-pollution",
+        "postmessage",
+        "browser"
+      ],
+      "path": "skills/s3x-client-side-exploitation/SKILL.md",
+      "lines": 223
+    },
+    {
+      "name": "s3x-cloud-attack-paths",
+      "description": "Cloud attack paths across AWS, Azure and GCP \u2014 quiet enumeration, IMDS and SSRF credential theft, IAM privesc chains, role assumption and OIDC trust abuse, CI/CD pivot, container and node escape, secret harvesting, key persistence, audit-log cost. Use when a credential, SSRF or foothold touches a cloud control plane. Skip on-prem-only scopes.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "aws",
+        "azure",
+        "gcp",
+        "iam",
+        "imds",
+        "oidc",
+        "container-escape",
+        "cloud",
+        "privesc"
+      ],
+      "path": "skills/s3x-cloud-attack-paths/SKILL.md",
+      "lines": 215
+    },
+    {
+      "name": "s3x-covert-exfil",
+      "description": "Move data out without a DLP alert \u2014 channel selection (DNS, DoH, ICMP, HTTPS, cloud storage, git, WebDAV), chunking and rate maths, compression with envelope crypto, steganographic carriers, size shaping, integrity checks, canary discipline. Use when proof-of-access needs real bytes. Skip when one screenshot proves the objective.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "exfiltration",
+        "dlp",
+        "dns-tunnel",
+        "steganography",
+        "encryption",
+        "covert-channel"
+      ],
+      "path": "skills/s3x-covert-exfil/SKILL.md",
+      "lines": 195
+    },
+    {
+      "name": "s3x-cve-to-poc",
+      "description": "Turn an advisory into working code \u2014 patch diffing across git, binaries and firmware, root cause, reachability proof, environment reproduction, primitive assessment, hardened PoC with --check mode, and your own detection profile. Use for n-day work where a CVE or silent patch exists and the product is deployed. Skip when no patch exists; that is s3x-fuzzing-triage.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "cve",
+        "nday",
+        "patch-diff",
+        "bindiff",
+        "ghidra",
+        "poc",
+        "root-cause",
+        "exploitability"
+      ],
+      "path": "skills/s3x-cve-to-poc/SKILL.md",
+      "lines": 182
+    },
+    {
+      "name": "s3x-detection-evasion-validation",
+      "description": "Prove a technique is invisible \u2014 build a capture rig (Sysmon, ETW-TI, Zeek, proxy, cloud audit), run one action at a time, verdict GHOST/QUIET/NOISY/BURNED, map to ATT&CK, measure coverage, run the purple loop. Use after every objective and before any stealth claim. Skip when nobody asked for a detection verdict.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "purple-team",
+        "detection",
+        "telemetry",
+        "sysmon",
+        "attack-mapping",
+        "coverage",
+        "validation"
+      ],
+      "path": "skills/s3x-detection-evasion-validation/SKILL.md",
+      "lines": 162
+    },
+    {
+      "name": "s3x-dns-infrastructure",
+      "description": "Attack and audit the DNS layer \u2014 zone transfer and NS delegation abuse, subdomain takeover detection and proof, dangling CNAME chains, DNS rebinding, wildcard and split-horizon mapping, and stealthy resolver choice. Use when recon shows self-hosted DNS, many CNAMEs, or a takeover candidate. Skip when DNS is fully provider-hosted with no dangling records, and skip pure host/port work.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "dns",
+        "subdomain-takeover",
+        "rebinding",
+        "delegation",
+        "infrastructure",
+        "opsec"
+      ],
+      "path": "skills/s3x-dns-infrastructure/SKILL.md",
+      "lines": 188
+    },
+    {
+      "name": "s3x-engagement-orchestrator",
+      "description": "Plan and run an engagement end to end \u2014 RoE parsing, scope and tier gates, phase sequencing, deconfliction, evidence chain, hand-off contract. Use at the start of any pentest or red-team op, or when you have lost the objective mid-chain. Skip single-lookup tasks.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "pentest",
+        "red-team",
+        "orchestration",
+        "methodology",
+        "opsec",
+        "scoping"
+      ],
+      "path": "skills/s3x-engagement-orchestrator/SKILL.md",
+      "lines": 190
+    },
+    {
+      "name": "s3x-exploit-development",
+      "description": "Binary exploitation end to end \u2014 mitigation triage, primitive selection, leak engineering, ret2libc/ret2dlresolve/SROP, tcache and safe-linking, unsorted bin, FSOP and house-of-*, format strings, seccomp ORW, partial overwrite, kernel and cross-arch basics, pwntools and GDB harnesses. Use on a crash or reachable memory-corruption path. Skip for logic bugs, and skip when a reliable public PoC already exists.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "pwn",
+        "binary-exploitation",
+        "rop",
+        "heap",
+        "tcache",
+        "srop",
+        "format-string",
+        "kernel"
+      ],
+      "path": "skills/s3x-exploit-development/SKILL.md",
+      "lines": 264
+    },
+    {
+      "name": "s3x-fuzzing-triage",
+      "description": "Fuzz with intent \u2014 AFL++/libFuzzer/honggfuzz harnesses, corpus and dictionary work, structure-aware mutators, sanitizer builds, crash dedup and minimization, root cause, exploitability ranking. Use on a parser, protocol or binary before hand-writing an exploit. Skip parsers under 1 KB of input, and skip auth or business logic.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "fuzzing",
+        "aflpp",
+        "libfuzzer",
+        "triage",
+        "coverage",
+        "crash-analysis"
+      ],
+      "path": "skills/s3x-fuzzing-triage/SKILL.md",
+      "lines": 180
+    },
+    {
+      "name": "s3x-http-desync-cache",
+      "description": "HTTP desync and cache attacks \u2014 CL.TE, TE.CL, TE.TE, H2.CL, H2.TE smuggling, connection-state desync, request tunnelling, cache poisoning and deception, parameter cloaking, pause-based client-side desync. Use where a CDN and an origin disagree about message boundaries. Skip direct-to-origin hosts with no proxy or cache.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "request-smuggling",
+        "desync",
+        "cache-poisoning",
+        "h2",
+        "cdn",
+        "tunneling"
+      ],
+      "path": "skills/s3x-http-desync-cache/SKILL.md",
+      "lines": 218
+    },
+    {
+      "name": "s3x-injection-mastery",
+      "description": "Payload craft and a ten-step WAF-bypass ladder for SQLi (union, blind, OOB), NoSQL, SSTI, command injection, XXE, LDAP/XPath and deserialization, plus escalation to RCE. Use once a parameter is proven parse-influenced and the trivial payload is blocked or blind. Skip pure reflection, which is s3x-client-side-exploitation.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "sqli",
+        "nosql",
+        "ssti",
+        "xxe",
+        "rce",
+        "waf-bypass",
+        "payloads",
+        "deserialization"
+      ],
+      "path": "skills/s3x-injection-mastery/SKILL.md",
+      "lines": 234
+    },
+    {
+      "name": "s3x-linux-post-exploitation",
+      "description": "Linux foothold to root with minimal footprint \u2014 targeted privesc enumeration, sudo and GTFOBins, capabilities, SUID, cron and timers, NFS and docker/lxd groups, PAM and ld.so tricks, kernel CVEs, container escapes, memfd execution, log and utmp hygiene, review-proof persistence. Use on any in-scope Linux host. Skip if you already hold root.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "linux",
+        "privesc",
+        "gtfobins",
+        "capabilities",
+        "systemd",
+        "pam",
+        "container-escape",
+        "persistence"
+      ],
+      "path": "skills/s3x-linux-post-exploitation/SKILL.md",
+      "lines": 209
+    },
+    {
+      "name": "s3x-living-off-the-land",
+      "description": "Operate with only what the host already ships \u2014 LOLBAS/GTFOBins selection, signed-binary proxying, WMI and scheduled-task execution, native archiving and transfer, built-in downloaders, credential and recon commands, and the signature each still leaves. Use when uploads are blocked or an allowlist exists. Skip when you can drop a real tool.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "lolbas",
+        "gtfobins",
+        "living-off-the-land",
+        "wmi",
+        "signed-binary",
+        "opsec"
+      ],
+      "path": "skills/s3x-living-off-the-land/SKILL.md",
+      "lines": 162
+    },
+    {
+      "name": "s3x-loader-shellcode-dev",
+      "description": "Build the wrapper \u2014 custom PE/COFF/.NET loaders, sRDI and Donut pipelines, reflective mapping, BOF execution, PEB walking, hashed export resolution, TLS callbacks, CRT-free linking, signature reduction. Use when a payload needs a host process, a file format or in-memory delivery. Skip when a signed binary already runs the payload as-is.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "loader",
+        "reflective-dll",
+        "srdi",
+        "donut",
+        "bof",
+        "pe-format",
+        "shellcode",
+        "tooling"
+      ],
+      "path": "skills/s3x-loader-shellcode-dev/SKILL.md",
+      "lines": 187
+    },
+    {
+      "name": "s3x-network-pivot-tunnel",
+      "description": "Move through a network without a trail \u2014 multi-homed discovery, port forwarding, SOCKS and TUN tunnels (ligolo-ng, chisel, socat, ssh), protocol tunneling, LLMNR/NBT-NS, IPv6, VLAN, route management both ways, teardown. Use when a foothold has a second NIC or route in scope. Skip single-homed hosts.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "pivoting",
+        "tunneling",
+        "ligolo",
+        "chisel",
+        "socks",
+        "vlan",
+        "llmnr",
+        "ipv6",
+        "network"
+      ],
+      "path": "skills/s3x-network-pivot-tunnel/SKILL.md",
+      "lines": 182
+    },
+    {
+      "name": "s3x-network-service-exploitation",
+      "description": "Exploit exposed services on Windows and Linux servers \u2014 spraying discipline, SMB and NTLM relay, WinRM/RDP/MSSQL/SSH/LDAP/Redis/Docker/Elastic abuse, default and recycled credentials, PrintNightmare-class and appliance bugs, safe validation. Use when scans show open services and the lockout threshold is known. Skip when only a web app is exposed.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "network",
+        "smb",
+        "ntlm-relay",
+        "rdp",
+        "mssql",
+        "ssh",
+        "redis",
+        "credentials",
+        "servers"
+      ],
+      "path": "skills/s3x-network-service-exploitation/SKILL.md",
+      "lines": 173
+    },
+    {
+      "name": "s3x-osint-attack-surface",
+      "description": "Build an organization's external surface from open sources only \u2014 subsidiary and acquisition mapping, bucket and SaaS exposure, code and CI leakage, secret sprawl, people and helpdesk intel for pretexting. Use before any packet-touching phase, or as pure T0 work. Skip when the client already handed you a complete asset list.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "osint",
+        "asm",
+        "attack-surface",
+        "cloud-exposure",
+        "github-dork",
+        "secrets"
+      ],
+      "path": "skills/s3x-osint-attack-surface/SKILL.md",
+      "lines": 153
+    },
+    {
+      "name": "s3x-payload-engineering",
+      "description": "Build payloads that survive EDR \u2014 indirect syscalls, unhooking, AMSI and ETW patching, PPID and command-line spoofing, sleep encryption, callstack spoofing, module stomping, threadless injection, BYOVD, signed proxying, size and signature budget. Use when an EDR is present and execution must last. Skip when a stock payload already runs clean.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "payload",
+        "shellcode",
+        "edr-evasion",
+        "syscalls",
+        "amsi",
+        "etw",
+        "injection",
+        "opsec"
+      ],
+      "path": "skills/s3x-payload-engineering/SKILL.md",
+      "lines": 192
+    },
+    {
+      "name": "s3x-phishing-initial-access",
+      "description": "Land the first credential by mail \u2014 pretext design, aged lookalike infrastructure with SPF/DKIM/DMARC, safe attachment and link forms, MotW removal, reverse-proxy AiTM for MFA, device-code phishing, QR codes, campaign metrics. Use when the RoE allows mail and the external surface is thin. Skip cohorts under five people.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "phishing",
+        "initial-access",
+        "pretext",
+        "aitm",
+        "evilginx",
+        "device-code",
+        "gophish",
+        "dmark"
+      ],
+      "path": "skills/s3x-phishing-initial-access/SKILL.md",
+      "lines": 163
+    },
+    {
+      "name": "s3x-report-deliverable",
+      "description": "Turn an engagement into a defensible deliverable \u2014 BLUF summary, attack narrative, findings with reproducible evidence, impact-based scoring, ghost scorecard, cleanup appendix, remediation verification, read-out. Use when the objective completes or the time box closes. Skip for solo lab notes nobody else reads.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "reporting",
+        "deliverable",
+        "risk",
+        "evidence",
+        "remediation",
+        "cleanup"
+      ],
+      "path": "skills/s3x-report-deliverable/SKILL.md",
+      "lines": 167
+    },
+    {
+      "name": "s3x-stealth-recon",
+      "description": "Reconnaissance without being noticed \u2014 passive-first sourcing, TLS/JA3-JA4 and TCP-option blending, rate maths over -T, distributed careful enumeration, scanner-signature removal. Use to map hosts, ports, services and tech while staying out of the alert queue. Skip T3 drills where detection is irrelevant.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "recon",
+        "enumeration",
+        "opsec",
+        "nmap",
+        "httpx",
+        "fingerprint",
+        "stealth"
+      ],
+      "path": "skills/s3x-stealth-recon/SKILL.md",
+      "lines": 163
+    },
+    {
+      "name": "s3x-web-app-assault",
+      "description": "Manual web application assault \u2014 auth surface and session handling, access-control and IDOR hunting, upload and parser abuse, SSRF, traversal and LFI, business logic, race conditions, second-order sinks. Use when actively testing an authorized web target past the landing page. Skip pure APIs and pure network services.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "web",
+        "pentest",
+        "idor",
+        "ssrf",
+        "upload",
+        "business-logic",
+        "race-condition",
+        "opsec"
+      ],
+      "path": "skills/s3x-web-app-assault/SKILL.md",
+      "lines": 199
+    },
+    {
+      "name": "s3x-windows-stealth-tradecraft",
+      "description": "Operate on Windows without tripping EDR \u2014 post-land hygiene, telemetry-source mapping (Sysmon, ETW, 4688, 4104, prefetch, shimcache, amcache, SRUM, BAM), LOLBAS, script-block evasion, exclusions, log tampering, timestomping, ADS. Use immediately after landing and before the first artifact. Skip Linux hosts and clean exits.",
+      "version": "1.0.0",
+      "author": "Masriyan (sudo3rs)",
+      "tags": [
+        "windows",
+        "edr-evasion",
+        "lolbas",
+        "sysmon",
+        "telemetry",
+        "timestomp",
+        "living-off-the-land"
+      ],
+      "path": "skills/s3x-windows-stealth-tradecraft/SKILL.md",
+      "lines": 192
+    }
+  ]
+}
